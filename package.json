@@ -1,0 +1,335 @@
+{
+  "name": "zovo-playwright-cypress-config-viewer",
+  "displayName": "Playwright & Cypress Viewer",
+  "description": "Inspect playwright.config.* and cypress.config.* files offline in VS Code: browser projects and devices matrix, retries, timeouts, parallel workers, trace, video and screenshot capture settings, baseURL and static E2E findings with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/playwright-cypress-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/playwright-cypress-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/playwright-cypress-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "playwright",
+    "cypress",
+    "e2e",
+    "playwright.config",
+    "cypress.config",
+    "testing",
+    "qa",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-e2eview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-e2eview.viewer",
+        "displayName": "Playwright & Cypress Viewer",
+        "selector": [
+          {
+            "filenamePattern": "playwright.config.ts"
+          },
+          {
+            "filenamePattern": "playwright.config.js"
+          },
+          {
+            "filenamePattern": "playwright.config.mts"
+          },
+          {
+            "filenamePattern": "playwright.config.mjs"
+          },
+          {
+            "filenamePattern": "playwright.config.cjs"
+          },
+          {
+            "filenamePattern": "cypress.config.ts"
+          },
+          {
+            "filenamePattern": "cypress.config.js"
+          },
+          {
+            "filenamePattern": "cypress.config.mjs"
+          },
+          {
+            "filenamePattern": "cypress.config.cjs"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoE2eview.openWith",
+        "title": "Open in Playwright & Cypress Viewer",
+        "category": "Playwright & Cypress Viewer",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "zovoE2eview.openSample",
+        "title": "Open the Sample playwright.config.ts File",
+        "category": "Playwright & Cypress Viewer"
+      },
+      {
+        "command": "zovoE2eview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Playwright & Cypress Viewer"
+      },
+      {
+        "command": "zovoE2eview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Playwright & Cypress Viewer"
+      },
+      {
+        "command": "zovoE2eview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Playwright & Cypress Viewer"
+      },
+      {
+        "command": "zovoE2eview.auditE2eConfig",
+        "title": "Audit Playwright & Cypress config (Pro, 1 free try)",
+        "category": "Playwright & Cypress Viewer"
+      },
+      {
+        "command": "zovoE2eview.diffConfigs",
+        "title": "Compare two E2E configs (Pro, 1 free try)",
+        "category": "Playwright & Cypress Viewer"
+      },
+      {
+        "command": "zovoE2eview.exportTestMatrix",
+        "title": "Export browser & capture matrix (Pro, 1 free try)",
+        "category": "Playwright & Cypress Viewer"
+      },
+      {
+        "command": "zovoE2eview.zovoPro.auditE2eConfig",
+        "title": "Zovo Pro: Audit Playwright & Cypress config"
+      },
+      {
+        "command": "zovoE2eview.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two E2E configs"
+      },
+      {
+        "command": "zovoE2eview.zovoPro.exportTestMatrix",
+        "title": "Zovo Pro: Export browser & capture matrix"
+      },
+      {
+        "command": "zovoE2eview.zovoTitle.auditE2eConfig",
+        "title": "Zovo Pro: Audit Playwright & Cypress config"
+      },
+      {
+        "command": "zovoE2eview.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two E2E configs"
+      },
+      {
+        "command": "zovoE2eview.zovoTitle.exportTestMatrix",
+        "title": "Zovo Pro: Export browser & capture matrix"
+      },
+      {
+        "command": "zovoE2eview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoE2eview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoE2eview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoE2eview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoE2eview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoE2eview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoE2eview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoE2eview.zovoTitle.auditE2eConfig",
+          "when": "activeCustomEditorId == 'zovo-e2eview.viewer' && config.zovoE2eview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoE2eview.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-e2eview.viewer' && config.zovoE2eview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoE2eview.zovoTitle.exportTestMatrix",
+          "when": "activeCustomEditorId == 'zovo-e2eview.viewer' && config.zovoE2eview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoE2eview.openWith",
+          "when": "resourceFilename =~ /^(playwright|cypress)\\.config\\.(ts|js|mts|mjs|cjs)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoE2eview.zovoPro.auditE2eConfig",
+          "when": "resourceFilename =~ /^(playwright|cypress)\\.config\\.(ts|js|mts|mjs|cjs)$/i && !explorerResourceIsFolder && config.zovoE2eview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoE2eview.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(playwright|cypress)\\.config\\.(ts|js|mts|mjs|cjs)$/i && !explorerResourceIsFolder && config.zovoE2eview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoE2eview.zovoPro.exportTestMatrix",
+          "when": "resourceFilename =~ /^(playwright|cypress)\\.config\\.(ts|js|mts|mjs|cjs)$/i && !explorerResourceIsFolder && config.zovoE2eview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoE2eview.auditE2eConfig",
+          "when": "config.zovoE2eview.showProTools"
+        },
+        {
+          "command": "zovoE2eview.diffConfigs",
+          "when": "config.zovoE2eview.showProTools"
+        },
+        {
+          "command": "zovoE2eview.exportTestMatrix",
+          "when": "config.zovoE2eview.showProTools"
+        },
+        {
+          "command": "zovoE2eview.zovoPro.auditE2eConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoE2eview.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoE2eview.zovoPro.exportTestMatrix",
+          "when": "false"
+        },
+        {
+          "command": "zovoE2eview.zovoTitle.auditE2eConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoE2eview.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoE2eview.zovoTitle.exportTestMatrix",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Playwright & Cypress Viewer",
+      "properties": {
+        "zovoE2eview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Playwright & Cypress Viewer."
+        },
+        "zovoE2eview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Configuration entries shown on one page."
+        },
+        "zovoE2eview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (E2E config audit, config diff and browser matrix export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoE2eview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoE2eview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.e2eview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoE2eview.start",
+        "title": "Get started with Playwright & Cypress Viewer",
+        "description": "Inspect playwright.config.* and cypress.config.* files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Playwright or Cypress config file",
+            "description": "Click any playwright.config.* or cypress.config.* file in the Explorer, or run Open in Playwright & Cypress Viewer.\n[Open the sample playwright.config.ts file](command:zovoE2eview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A playwright.config.ts file open in the viewer showing browser projects, devices, retries, timeouts, workers, trace, video and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoE2eview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
